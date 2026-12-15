@@ -17,17 +17,13 @@ templated manifests should match snapshot:
         meta.helm.sh/release-namespace: NAMESPACE
       labels:
         app: RELEASE-NAME-reloader
-        app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: reloader
-        app.kubernetes.io/version: v1.4.17
-        chart: reloader-2.2.12
+        chart: reloader-2.1.4
         group: com.stakater.platform
-        helm.sh/chart: reloader-2.2.12
         heritage: Helm
         provider: stakater
         release: RELEASE-NAME
-        version: v1.4.14
+        version: v1.4.4
       name: RELEASE-NAME-reloader
       namespace: NAMESPACE
     spec:
@@ -41,17 +37,13 @@ templated manifests should match snapshot:
         metadata:
           labels:
             app: RELEASE-NAME-reloader
-            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/managed-by: Helm
-            app.kubernetes.io/name: reloader
-            app.kubernetes.io/version: v1.4.17
-            chart: reloader-2.2.12
+            chart: reloader-2.1.4
             group: com.stakater.platform
-            helm.sh/chart: reloader-2.2.12
             heritage: Helm
             provider: stakater
             release: RELEASE-NAME
-            version: v1.4.14
+            version: v1.4.4
         spec:
           containers:
             - args:
@@ -73,13 +65,7 @@ templated manifests should match snapshot:
                   valueFrom:
                     fieldRef:
                       fieldPath: metadata.namespace
-                - name: RELOADER_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
-                - name: RELOADER_DEPLOYMENT_NAME
-                  value: RELEASE-NAME-reloader
-              image: ghcr.io/stakater/reloader:v1.4.17
+              image: ghcr.io/stakater/reloader:v1.4.4
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 failureThreshold: 5
@@ -119,12 +105,8 @@ templated manifests should match snapshot:
         meta.helm.sh/release-namespace: NAMESPACE
       labels:
         app: RELEASE-NAME-reloader
-        app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: reloader
-        app.kubernetes.io/version: v1.4.17
-        chart: reloader-2.2.12
-        helm.sh/chart: reloader-2.2.12
+        chart: reloader-2.1.4
         heritage: Helm
         release: RELEASE-NAME
       name: RELEASE-NAME-reloader-role
@@ -174,36 +156,6 @@ templated manifests should match snapshot:
           - create
           - patch
   4: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: Role
-    metadata:
-      annotations:
-        meta.helm.sh/release-name: RELEASE-NAME
-        meta.helm.sh/release-namespace: NAMESPACE
-      labels:
-        app: RELEASE-NAME-reloader
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: reloader
-        app.kubernetes.io/version: v1.4.17
-        chart: reloader-2.2.12
-        helm.sh/chart: reloader-2.2.12
-        heritage: Helm
-        release: RELEASE-NAME
-      name: RELEASE-NAME-reloader-metadata-role
-      namespace: NAMESPACE
-    rules:
-      - apiGroups:
-          - ""
-        resources:
-          - configmaps
-        verbs:
-          - list
-          - get
-          - watch
-          - create
-          - update
-  5: |
     apiVersion: rbac.authorization.k8s.io/v1beta1
     kind: RoleBinding
     metadata:
@@ -212,12 +164,8 @@ templated manifests should match snapshot:
         meta.helm.sh/release-namespace: NAMESPACE
       labels:
         app: RELEASE-NAME-reloader
-        app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: reloader
-        app.kubernetes.io/version: v1.4.17
-        chart: reloader-2.2.12
-        helm.sh/chart: reloader-2.2.12
+        chart: reloader-2.1.4
         heritage: Helm
         release: RELEASE-NAME
       name: RELEASE-NAME-reloader-role-binding
@@ -230,34 +178,7 @@ templated manifests should match snapshot:
       - kind: ServiceAccount
         name: RELEASE-NAME-reloader
         namespace: NAMESPACE
-  6: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: RoleBinding
-    metadata:
-      annotations:
-        meta.helm.sh/release-name: RELEASE-NAME
-        meta.helm.sh/release-namespace: NAMESPACE
-      labels:
-        app: RELEASE-NAME-reloader
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: reloader
-        app.kubernetes.io/version: v1.4.17
-        chart: reloader-2.2.12
-        helm.sh/chart: reloader-2.2.12
-        heritage: Helm
-        release: RELEASE-NAME
-      name: RELEASE-NAME-reloader-metadata-role-binding
-      namespace: NAMESPACE
-    roleRef:
-      apiGroup: rbac.authorization.k8s.io
-      kind: Role
-      name: RELEASE-NAME-reloader-metadata-role
-    subjects:
-      - kind: ServiceAccount
-        name: RELEASE-NAME-reloader
-        namespace: NAMESPACE
-  7: |
+  5: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -266,17 +187,13 @@ templated manifests should match snapshot:
         meta.helm.sh/release-namespace: NAMESPACE
       labels:
         app: RELEASE-NAME-reloader
-        app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: reloader
-        app.kubernetes.io/version: v1.4.17
-        chart: reloader-2.2.12
-        helm.sh/chart: reloader-2.2.12
+        chart: reloader-2.1.4
         heritage: Helm
         release: RELEASE-NAME
       name: RELEASE-NAME-reloader
       namespace: NAMESPACE
-  8: |
+  6: |
     apiVersion: cert-manager.io/v1
     kind: Certificate
     metadata:
@@ -295,7 +212,7 @@ templated manifests should match snapshot:
         kind: Issuer
         name: release-name-azimuth-capi-operator
       secretName: release-name-azimuth-capi-operator-cert
-  9: |
+  7: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -512,7 +429,19 @@ templated manifests should match snapshot:
           - update
           - create
           - delete
-  10: |
+      - apiGroups:
+          - openstack.k-orc.cloud
+        resources:
+          - servergroups
+        verbs:
+          - get
+          - list
+          - watch
+          - patch
+          - update
+          - create
+          - delete
+  8: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -531,7 +460,7 @@ templated manifests should match snapshot:
       - kind: ServiceAccount
         name: release-name-azimuth-capi-operator
         namespace: NAMESPACE
-  11: |
+  9: |
     apiVersion: v1
     data:
       azimuth_capi_operator_apps_dashboard.json: |
@@ -5586,7 +5515,7 @@ templated manifests should match snapshot:
         grafana_dashboard: "1"
         helm.sh/chart: azimuth-capi-operator-0.1.0
       name: release-name-azimuth-capi-operator-dashboards
-  12: |
+  10: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -5662,7 +5591,7 @@ templated manifests should match snapshot:
                 secretName: release-name-azimuth-capi-operator-cert
             - emptyDir: {}
               name: tmp
-  13: |
+  11: |
     apiVersion: cert-manager.io/v1
     kind: Issuer
     metadata:
@@ -5675,7 +5604,7 @@ templated manifests should match snapshot:
       name: release-name-azimuth-capi-operator
     spec:
       selfSigned: {}
-  14: |
+  12: |
     apiVersion: monitoring.coreos.com/v1
     kind: PrometheusRule
     metadata:
@@ -5722,7 +5651,7 @@ templated manifests should match snapshot:
               for: 5m
               labels:
                 severity: info
-  15: |
+  13: |
     apiVersion: v1
     kind: Secret
     metadata:
@@ -5756,7 +5685,7 @@ templated manifests should match snapshot:
           managed: false
           certfile: /etc/azimuth/cert/tls.crt
           keyfile: /etc/azimuth/cert/tls.key
-  16: |
+  14: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -5781,7 +5710,7 @@ templated manifests should match snapshot:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: azimuth-capi-operator
       type: ClusterIP
-  17: |
+  15: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -5792,7 +5721,7 @@ templated manifests should match snapshot:
         app.kubernetes.io/version: main
         helm.sh/chart: azimuth-capi-operator-0.1.0
       name: release-name-azimuth-capi-operator
-  18: |
+  16: |
     apiVersion: monitoring.coreos.com/v1
     kind: ServiceMonitor
     metadata:
@@ -5812,7 +5741,7 @@ templated manifests should match snapshot:
         matchLabels:
           app.kubernetes.io/instance: RELEASE-NAME
           app.kubernetes.io/name: azimuth-capi-operator
-  19: |
+  17: |
     apiVersion: admissionregistration.k8s.io/v1
     kind: ValidatingWebhookConfiguration
     metadata:
