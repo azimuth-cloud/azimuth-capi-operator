@@ -1,5 +1,23 @@
 # azimuth-capi-operator
 
+The operator runs on the Azimuth management cluster and deploys Kubernetes clusters with Cluster API.
+Each Azimuth `Cluster` refers to a `ClusterTemplate` that sets the Kubernetes version and machine image.
+The operator combines the template with the cluster's settings and installs the [Cluster API Helm charts](https://github.com/azimuth-cloud/capi-helm-charts).
+
+To check a cluster created in the portal, point kubectl at the management cluster and select the tenancy namespace.
+
+```sh
+kubectl get clustertemplates.azimuth.stackhpc.com
+kubectl get clusters.azimuth.stackhpc.com
+```
+
+The `Phase` column shows the overall state of the Azimuth cluster.
+If the cluster has not reached `Ready`, inspect its `status.controlPlanePhase`, `status.nodes` and `status.addons` to see which component is still reconciling.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the local test commands.
+
+## How the operator reconciles a cluster
+
 ```mermaid
 sequenceDiagram
     box Management Cluster Pods
