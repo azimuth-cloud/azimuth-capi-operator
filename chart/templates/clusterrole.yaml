@@ -219,3 +219,15 @@ rules:
       - update
       - create
       - delete
+  - apiGroups:
+    - openstack.k-orc.cloud
+    resources:
+    - servergroups
+    verbs:
+      - get
+      - list
+      - watch
+      - patch
+      - update
+      - create
+      - delete
